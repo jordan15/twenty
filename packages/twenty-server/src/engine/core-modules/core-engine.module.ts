@@ -93,6 +93,7 @@ import { ClientConfigModule } from './client-config/client-config.module';
 import { EventLogsViewerModule } from './event-logs/event-logs-viewer.module';
 import { FileApiModule } from './file/file-api.module';
 import { StoredFormulaFieldModule } from 'src/engine/core-modules/stored-formula-field/stored-formula-field.module';
+import { OpportunityOfferNumberModule } from 'src/modules/opportunity/opportunity-offer-number.module';
 
 @Module({
   imports: [
@@ -127,6 +128,7 @@ import { StoredFormulaFieldModule } from 'src/engine/core-modules/stored-formula
     FrontComponentSharedDependenciesModule,
     MarketplaceModule,
     TimelineMessagingModule,
+    OpportunityOfferNumberModule,
     TimelineCalendarEventModule,
     UserModule,
     WorkspaceModule,

@@ -669,6 +669,7 @@ export type Query = {
   /** @deprecated Use getTimelineThreadsFromObjectRecord instead */
   getTimelineThreadsFromPersonId: TimelineThreadsWithTotal;
   isMaintenanceModeBannerDismissed: Scalars['Boolean']['output'];
+  opportunityOfferNumberSequence: Scalars['Int']['output'];
   search: SearchResultConnection;
   searchTimelineCalendarEvents: TimelineCalendarEventSearchResult;
   searchTimelineThreads: TimelineThreadSearchResult;
