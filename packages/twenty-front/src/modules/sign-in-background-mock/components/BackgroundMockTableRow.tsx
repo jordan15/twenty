@@ -1,7 +1,9 @@
 import { styled } from '@linaria/react';
+import { allowRequestsToTwentyIconsState } from '@/client-config/states/allowRequestsToTwentyIcons';
 import { type BackgroundMockCompany } from '@/sign-in-background-mock/constants/BackgroundMockCompanies';
 import { BACKGROUND_MOCK_COLUMN_WIDTHS } from '@/sign-in-background-mock/constants/BackgroundMockColumnWidths';
 import { BACKGROUND_MOCK_TABLE_DIMENSIONS } from '@/sign-in-background-mock/constants/BackgroundMockTableDimensions';
+import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
 import { Avatar, Chip } from 'twenty-ui/primitives/data-display';
 import { Checkbox } from 'twenty-ui/primitives/input';
@@ -98,7 +100,12 @@ export const BackgroundMockTableRow = ({
   const { t } = useLingui();
   const theme = useTheme();
 
-  const logoUrl = getLogoUrlFromDomainName(company.domainName);
+  const allowRequestsToTwentyIcons = useAtomStateValue(
+    allowRequestsToTwentyIconsState,
+  );
+  const logoUrl = allowRequestsToTwentyIcons
+    ? getLogoUrlFromDomainName(company.domainName)
+    : undefined;
 
   return (
     <StyledRow>

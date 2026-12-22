@@ -1,4 +1,6 @@
+import { allowRequestsToTwentyIconsState } from '@/client-config/states/allowRequestsToTwentyIcons';
 import { IMPORT_CONTACTS_PREVIEW_COMPANIES } from '@/onboarding/constants/ImportContactsPreviewCompanies';
+import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
 import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
@@ -62,6 +64,9 @@ const StyledCompanyCell = styled.div`
 export const OnboardingImportPreviewCompanies = () => {
   const { t } = useLingui();
   const theme = useTheme();
+  const allowRequestsToTwentyIcons = useAtomStateValue(
+    allowRequestsToTwentyIconsState,
+  );
 
   return (
     <StyledColumn>
@@ -96,7 +101,9 @@ export const OnboardingImportPreviewCompanies = () => {
                   name={company.name}
                   colorSeed={company.id}
                   src={getAbsoluteImageUrl(
-                    getLogoUrlFromDomainName(company.domainName),
+                    allowRequestsToTwentyIcons
+                      ? getLogoUrlFromDomainName(company.domainName)
+                      : undefined,
                   )}
                 />
               }

@@ -279,7 +279,25 @@ export class ConfigVariables {
       "Enable or disable requests to twenty-icons to get companies' icons",
     type: ConfigVariableType.BOOLEAN,
   })
-  ALLOW_REQUESTS_TO_TWENTY_ICONS = true;
+  ALLOW_REQUESTS_TO_TWENTY_ICONS = false;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    description:
+      'Enable or disable requests to twenty-companies to get the name and city of companies created from emails and events',
+    type: ConfigVariableType.BOOLEAN,
+  })
+  @IsOptional()
+  ALLOW_REQUESTS_TO_TWENTY_COMPANIES = false;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    description:
+      'Enable or disable requests to Docker Hub to get the latest Twenty version',
+    type: ConfigVariableType.BOOLEAN,
+  })
+  @IsOptional()
+  IS_LATEST_VERSION_CHECK_ENABLED = false;
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.MICROSOFT_AUTH,
@@ -1110,7 +1128,7 @@ export class ConfigVariables {
     type: ConfigVariableType.BOOLEAN,
   })
   @IsOptional()
-  TELEMETRY_ENABLED = true;
+  TELEMETRY_ENABLED = false;
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.LOGGING,
@@ -1968,7 +1986,7 @@ export class ConfigVariables {
     type: ConfigVariableType.BOOLEAN,
   })
   @IsOptional()
-  MARKETPLACE_CATALOG_SYNC_CRON_ENABLED = true;
+  MARKETPLACE_CATALOG_SYNC_CRON_ENABLED = false;
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.RATE_LIMITING,

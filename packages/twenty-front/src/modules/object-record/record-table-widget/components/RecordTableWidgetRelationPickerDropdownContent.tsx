@@ -1,6 +1,8 @@
+import { allowRequestsToTwentyIconsState } from '@/client-config/states/allowRequestsToTwentyIcons';
 import { RecordPickerLoadingSkeletonList } from '@/object-record/record-picker/components/RecordPickerLoadingSkeletonList';
 import { RecordTableWidgetRelationPickerMenuItem } from '@/object-record/record-table-widget/components/RecordTableWidgetRelationPickerMenuItem';
 import { useRecordsForSelect } from '@/object-record/select/hooks/useRecordsForSelect';
+import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useState } from 'react';
 import { type RecordGqlOperationFilter } from 'twenty-shared/types';
 import { isNonEmptyArray } from 'twenty-shared/utils';
@@ -20,12 +22,15 @@ export const RecordTableWidgetRelationPickerDropdownContent = ({
 }: RecordTableWidgetRelationPickerDropdownContentProps) => {
   const { t } = useLingui();
   const [searchFilter, setSearchFilter] = useState('');
+  const allowRequestsToTwentyIcons = useAtomStateValue(
+    allowRequestsToTwentyIconsState,
+  );
 
   const { recordsToSelect, loading } = useRecordsForSelect({
     searchFilterText: searchFilter,
     selectedIds: [],
     objectNameSingular,
-    allowRequestsToTwentyIcons: true,
+    allowRequestsToTwentyIcons,
     filter: recordsFilter,
   });
 

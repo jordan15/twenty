@@ -112,6 +112,10 @@ Le correctif est côté postes, pas dans l’image Docker. Déployer
 `openfoldercrm.reg`. Détail et GPO : le README de ce dossier. Reconstruire
 `twentycrm/twenty:folder-path` ne change pas ce clic.
 
+## Aucun envoi vers Twenty par défaut
+
+Le fork désactive par défaut la télémétrie (`TELEMETRY_ENABLED`), la recherche d’infos entreprises (`ALLOW_REQUESTS_TO_TWENTY_COMPANIES`), les logos (`ALLOW_REQUESTS_TO_TWENTY_ICONS`), la vérification de version (`IS_LATEST_VERSION_CHECK_ENABLED`) et la synchronisation du catalogue d’applications (`MARKETPLACE_CATALOG_SYNC_CRON_ENABLED`). À chaque alignement sur une release, vérifier que ces valeurs sont restées à `false` dans `config-variables.ts` et chercher de nouveaux appels externes.
+
 ## Mettre à jour le serveur
 
 À faire après un build de `twentycrm/twenty:folder-path` sur le code aligné. Les volumes Postgres et le stockage local ne se suppriment pas. `ENCRYPTION_KEY`, `APP_SECRET` et le mot de passe de base restent ceux déjà en place.

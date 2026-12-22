@@ -12,6 +12,7 @@ import { Button, Checkbox } from 'twenty-ui/primitives/input';
 import { useTheme } from 'twenty-ui/theme';
 
 import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
+import { allowRequestsToTwentyIconsState } from '@/client-config/states/allowRequestsToTwentyIcons';
 import { DEFAULT_WORKSPACE_LOGO } from '@/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { getWorkspaceAvatarColorSeed } from '@/workspace/utils/getWorkspaceAvatarColorSeed';
@@ -85,6 +86,9 @@ export const WorkspaceAccentColorPreview = () => {
   const { t } = useLingui();
   const theme = useTheme();
   const currentWorkspace = useAtomStateValue(currentWorkspaceState);
+  const allowRequestsToTwentyIcons = useAtomStateValue(
+    allowRequestsToTwentyIconsState,
+  );
 
   return (
     <SettingsPreviewCover>
@@ -149,7 +153,11 @@ export const WorkspaceAccentColorPreview = () => {
                   variant="soft"
                   startElement={
                     <Avatar
-                      src={getLogoUrlFromDomainName(domain)}
+                      src={
+                        allowRequestsToTwentyIcons
+                          ? getLogoUrlFromDomainName(domain)
+                          : undefined
+                      }
                       name={company}
                       colorSeed={company}
                       size="sm"

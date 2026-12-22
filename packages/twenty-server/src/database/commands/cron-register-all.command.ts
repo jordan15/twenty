@@ -4,6 +4,7 @@ import { Command, CommandRunner } from 'nest-commander';
 import { isDefined } from 'twenty-shared/utils';
 
 import { MarketplaceCatalogSyncCronCommand } from 'src/engine/core-modules/application/application-marketplace/crons/commands/marketplace-catalog-sync.cron.command';
+import { MarketplaceCatalogSyncCronJob } from 'src/engine/core-modules/application/application-marketplace/crons/marketplace-catalog-sync.cron.job';
 import { StaleRegistrationCleanupCronCommand } from 'src/engine/core-modules/application/application-oauth/stale-registration-cleanup/commands/stale-registration-cleanup.cron.command';
 import { BillingReminderCronCommand } from 'src/engine/core-modules/billing/reminders/crons/commands/billing-reminder.cron.command';
 import { CheckEmailingDomainVerificationCronCommand } from 'src/engine/core-modules/emailing-domain/crons/commands/check-emailing-domain-verification.cron.command';
@@ -115,6 +116,13 @@ export class CronRegisterAllCommand extends CommandRunner {
     const isMarketplaceCatalogSyncEnabled = this.twentyConfigService.get(
       'MARKETPLACE_CATALOG_SYNC_CRON_ENABLED',
     );
+
+    // Schedulers persist in Redis: one registered while enabled keeps running.
+    if (!isMarketplaceCatalogSyncEnabled) {
+      await this.cronMessageQueueService.removeCron({
+        jobName: MarketplaceCatalogSyncCronJob.name,
+      });
+    }
 
     const isBillingEnabled = this.twentyConfigService.get('IS_BILLING_ENABLED');
 

@@ -1,3 +1,5 @@
+import { allowRequestsToTwentyIconsState } from '@/client-config/states/allowRequestsToTwentyIcons';
+import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { styled } from '@linaria/react';
 import {
   getLogoUrlFromDomainName,
@@ -28,9 +30,13 @@ export const LinksFieldDomainFavicon = ({
 }: LinksFieldDomainFaviconProps) => {
   const theme = useTheme();
 
-  const faviconUrl = isValidDomain(domain)
-    ? getLogoUrlFromDomainName(normalizeDomain(domain))
-    : undefined;
+  const allowRequestsToTwentyIcons = useAtomStateValue(
+    allowRequestsToTwentyIconsState,
+  );
+  const faviconUrl =
+    allowRequestsToTwentyIcons && isValidDomain(domain)
+      ? getLogoUrlFromDomainName(normalizeDomain(domain))
+      : undefined;
 
   return (
     <StyledFaviconContainer aria-hidden>
