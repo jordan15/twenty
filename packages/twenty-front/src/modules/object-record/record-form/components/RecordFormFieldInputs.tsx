@@ -11,8 +11,11 @@ import { getRecordFormCurrencyFieldDefaultValue } from '@/object-record/record-f
 import { getRecordFormFieldPlaceholders } from '@/object-record/record-form/utils/getRecordFormFieldPlaceholders';
 import { getRecordFormFieldInputInstanceId } from '@/object-record/record-form/utils/getRecordFormFieldInputInstanceId';
 import { type ObjectRecord } from '@/object-record/types/ObjectRecord';
+import { findOpportunityOfferNumberField } from '@/object-record/utils/opportunityOfferNumberField';
 import { type ValidationRuleViolation } from '@/validation-rules/types/ValidationRuleViolation';
 import { styled } from '@linaria/react';
+import { useLingui } from '@lingui/react/macro';
+import { StandardObjectNameSingular } from 'twenty-shared/types';
 import { type JsonValue } from 'type-fest';
 import { Field } from 'twenty-ui/primitives/input';
 import { themeCssVariables } from 'twenty-ui/theme';
@@ -47,6 +50,14 @@ export const RecordFormFieldInputs = ({
   formInstanceId,
   canCreateRelationTargetRecords,
 }: RecordFormFieldInputsProps) => {
+  const { t } = useLingui();
+
+  const offerNumberFieldMetadataId =
+    objectMetadataItem.nameSingular === StandardObjectNameSingular.Opportunity
+      ? findOpportunityOfferNumberField({ fields: objectMetadataItem.fields })
+          ?.id
+      : undefined;
+
   return (
     <>
       <RecordFormFieldInputsEffect
@@ -93,7 +104,11 @@ export const RecordFormFieldInputs = ({
                   }
                   onChange={(value) => onFieldValueChange(gqlFieldName, value)}
                   onClear={() => onFieldValueClear(gqlFieldName)}
-                  placeholder={placeholder}
+                  placeholder={
+                    fieldMetadataItem.id === offerNumberFieldMetadataId
+                      ? t`Assigned on save`
+                      : placeholder
+                  }
                   subFieldPlaceholders={subFieldPlaceholders}
                   canCreateRelationTargetRecords={
                     canCreateRelationTargetRecords

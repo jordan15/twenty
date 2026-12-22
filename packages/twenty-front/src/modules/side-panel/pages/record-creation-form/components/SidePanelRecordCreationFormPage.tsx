@@ -10,7 +10,6 @@ import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomState
 import { useObjectMetadataItemById } from '@/object-metadata/hooks/useObjectMetadataItemById';
 import { useObjectMetadataItems } from '@/object-metadata/hooks/useObjectMetadataItems';
 import { getFieldPermissions } from '@/object-metadata/utils/getFieldPermissions';
-import { useBuildOpportunityOfferNumberRecordInput } from '@/object-record/hooks/useBuildOpportunityOfferNumberRecordInput';
 import { useObjectPermissionsForObject } from '@/object-record/hooks/useObjectPermissionsForObject';
 import { recordFieldInputIsFieldInErrorComponentState } from '@/object-record/record-field/ui/states/recordFieldInputIsFieldInErrorComponentState';
 import { RecordFormFieldInputs } from '@/object-record/record-form/components/RecordFormFieldInputs';
@@ -157,9 +156,6 @@ const SidePanelRecordCreationForm = ({
 
   const { openRecordCreationFormSettingsInSidePanel } =
     useOpenRecordCreationFormSettingsInSidePanel();
-
-  const { buildOpportunityOfferNumberRecordInput } =
-    useBuildOpportunityOfferNumberRecordInput({ objectMetadataItem });
 
   const { recordFormFields } = useRecordFormFields({ objectMetadataItem });
   const objectPermissions = useObjectPermissionsForObject(
@@ -326,15 +322,7 @@ const SidePanelRecordCreationForm = ({
 
       if (!isDefined(error)) {
         if (shouldKeepOpen) {
-          // The number proposed for the first record is now taken.
-          const nextOfferNumberRecordInput =
-            await buildOpportunityOfferNumberRecordInput();
-
-          setRecordCreationFormDraft(
-            Object.keys(nextOfferNumberRecordInput).length > 0
-              ? { ...initialDraftRecord, ...nextOfferNumberRecordInput }
-              : null,
-          );
+          setRecordCreationFormDraft(null);
           setDraftValidationRuleViolations([]);
           setRecordCreationFormAreHiddenFieldsShown(false);
           setFormResetCount(

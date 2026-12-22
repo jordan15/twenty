@@ -37576,3 +37576,8 @@ msgstr "Seul le nom du dossier a pu être lu — les navigateurs n'exposent pas 
 #: src/modules/settings/data-model/fields/forms/components/text/SettingsDataModelFieldTextForm.tsx
 msgid "Treat the value as a system folder path with copy and open actions"
 msgstr "Traiter la valeur comme un chemin de dossier système avec des actions de copie et d'ouverture"
+
+#. js-lingui-id: WLGuZ9
+#: src/modules/object-record/record-form/components/RecordFormFieldInputs.tsx
+msgid "Assigned on save"
+msgstr "Attribué à l'enregistrement"
