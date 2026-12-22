@@ -10,34 +10,39 @@ Windows registry handler maps to Windows Explorer.
 - **Without the handler:** the Open button does nothing; users can still use the
   **Copy** button and paste the path into Explorer.
 
+> Earlier versions of `openfoldercrm.reg` never opened anything and ran the link
+> as PowerShell code. Reinstall on every machine where one was imported.
+
 ## How it works
 
 1. In the browser, the Open button navigates a hidden iframe to
    `openfoldercrm://<url-encoded-absolute-path>`.
-2. Windows looks up the `openfoldercrm` protocol in the registry and runs the
-   handler with the full URL as `%1`.
-3. The handler (an inline PowerShell one-liner) strips the `openfoldercrm://`
-   prefix, URL-decodes the path, checks it exists, and opens it with
-   `Invoke-Item` (i.e. Windows Explorer).
+2. Windows looks up the `openfoldercrm` protocol in the registry and runs
+   `wscript.exe openfoldercrm.js` with the full URL as argument.
+3. The script decodes the path and opens it in Windows Explorer. It opens
+   existing folders only, never files, and shows a message when the folder is
+   missing or not reachable from that machine.
 
-The path is only ever passed to `Invoke-Item -LiteralPath` as data (never to a
-shell), and the handler refuses paths that do not exist, which limits abuse.
+## Install on one machine
 
-## Quick manual test (single machine)
+From this folder, without admin rights:
 
-1. Copy `openfoldercrm.reg` to the Windows machine.
-2. For a no-admin per-user test, edit it and replace every
-   `HKEY_LOCAL_MACHINE\SOFTWARE\Classes` with
-   `HKEY_CURRENT_USER\SOFTWARE\Classes`.
-3. Double-click the `.reg` (or `reg import openfoldercrm.reg`) and accept.
-4. In Twenty, click **Open** on a folder-path field. Explorer should open at the
-   path. You can also test the scheme directly from the Run dialog (Win+R):
-   `openfoldercrm://C%3A%5CWindows`.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Add `-AllUsers` from an elevated prompt to install for every user of the machine.
+
+Test from the Run dialog (Win+R): `openfoldercrm://C%3A%5CWindows`. Then click
+**Open** in Twenty: the browser asks once for permission. Its "always allow"
+checkbox is only offered when Twenty is served over `https` (or `localhost`).
 
 ## Fleet deployment via GPO (recommended)
 
-`openfoldercrm.reg` writes to `HKLM`, so it applies to every user on the
-machine. Two common options:
+First copy `openfoldercrm.js` to `C:\Program Files\OpenFolderCRM\` on each
+machine (**Computer Configuration → Preferences → Windows Settings → Files**).
+`openfoldercrm.reg` points to that location and writes to `HKLM`, so it applies
+to every user on the machine. Two common options for the registry part:
 
 ### Option 1 — Group Policy Preferences (no scripts)
 
@@ -66,8 +71,8 @@ machine. Two common options:
 
 ## Changing the protocol name
 
-If you rename the scheme, keep three places in sync:
+If you rename the scheme, keep these places in sync:
 - `OPEN_FOLDER_PROTOCOL` in
   `packages/twenty-front/src/modules/object-record/record-field/ui/meta-types/display/utils/buildOpenFolderProtocolUrl.ts`,
-- the registry key name, and
-- the `-replace '^<scheme>://',''` prefix in the handler command.
+- the registry key name in `openfoldercrm.reg` and `install.ps1`, and
+- the prefix removed in `openfoldercrm.js`.
